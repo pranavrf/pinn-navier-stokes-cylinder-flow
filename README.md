@@ -153,25 +153,26 @@ The velocity errors are largest near the outlet at x = 1. One likely reason is t
 ```
 .
 ├── README.md
-├── 2D_Cylindrical_Object.ipynb   # data preparation, PINN model and training
+├── pinn_cylinder_flow.py         # training script (same code as the notebook)
+├── 2D_Cylindrical_Object.ipynb   # same code with explanations, ready for Google Colab
 ├── requirements.txt
 └── results/                      # result figures shown above
 ```
 
 ## Getting started
 
-**On Google Colab (recommended).** Click the Open in Colab badge, choose a GPU runtime (Runtime > Change runtime type > GPU), and run all cells. The first cell mounts Google Drive, where the trained weights (`weight.pt`) and the loss plot are saved.
+**On Google Colab.** Click the Open in Colab badge, choose a GPU runtime (Runtime > Change runtime type > GPU), and run all cells. The first code cell mounts Google Drive, where the trained weights (`weight.pt`) and the loss plot are saved.
 
-**On your own machine.** Remove the Google Drive cell, set `save_path` in the last cell to a local folder, then run the following.
+**On your own machine.** Run the script.
 
 ```bash
-git clone https://github.com/[username]/[repo].git
-cd [repo]
+git clone https://github.com/pranavrf/pinn-navier-stokes-cylinder-flow.git
+cd pinn-navier-stokes-cylinder-flow
 pip install -r requirements.txt
-jupyter notebook 2D_Cylindrical_Object.ipynb
+python pinn_cylinder_flow.py
 ```
 
-A GPU is strongly recommended. On a CPU, training takes much longer than one hour.
+The weights and the loss plot are saved to an `outputs/` folder. A GPU is strongly recommended. On a CPU, training takes much longer than one hour.
 
 ## Requirements
 
@@ -179,7 +180,7 @@ A GPU is strongly recommended. On a CPU, training takes much longer than one hou
 - PyTorch
 - NumPy
 - Matplotlib
-- pyDOE (Latin hypercube sampling)
+- pyDOE 0.3.8 for Latin hypercube sampling (newer pyDOE releases renamed the module to `pydoe`, so keep this version)
 
 ## Limitations and future work
 
@@ -196,7 +197,7 @@ A GPU is strongly recommended. On a CPU, training takes much longer than one hou
 
 ## Author
 
-**Pranav Bhardwaj** · [LinkedIn](https://www.linkedin.com/in/pranavbhardwaj1) · [GitHub](https://github.com/pranavrf)
+**Pranav Bhardwaj** · [LinkedIn](https://www.linkedin.com/in/pranvbhardwaj1) · [GitHub](https://github.com/pranavrf)
 
 ## License
 
